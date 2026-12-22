@@ -125,7 +125,7 @@ export const checkboxReplace = function (
             }
 
             const pToken = blockTokens[i];
-            const startLine = pToken.map?.[0] ?? NaN;
+            const startLine = pToken.map?.[0] ?? Number.NaN;
 
             const checkboxes = parseInlineContent(blockTokens[i + 1], startLine);
 
