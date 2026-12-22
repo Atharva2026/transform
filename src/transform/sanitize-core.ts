@@ -663,13 +663,13 @@ function decodeToken(
     named?: string,
 ): string {
     if (cssHex) {
-        return String.fromCodePoint(parseInt(cssHex, 16) || 0);
+        return String.fromCodePoint(Number.parseInt(cssHex, 16) || 0);
     }
     if (htmlHex) {
-        return String.fromCodePoint(parseInt(htmlHex, 16) || 0);
+        return String.fromCodePoint(Number.parseInt(htmlHex, 16) || 0);
     }
     if (htmlDec) {
-        return String.fromCodePoint(parseInt(htmlDec, 10) || 0);
+        return String.fromCodePoint(Number.parseInt(htmlDec, 10) || 0);
     }
     if (named) {
         const rep = htmlEntities[named] ?? htmlEntities[named.toLowerCase()];
