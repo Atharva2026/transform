@@ -111,9 +111,12 @@ const changelog: MarkdownItPluginCb<Options> = function (md, {extractChangelogs,
     const plugin: (state: StateCore) => void = (state) => {
         const {tokens, env} = state;
 
-        for (let i = 0, len = tokens.length; i < len; i++) {
+        let i = 0;
+        let len = tokens.length;
+        while (i < len) {
             const isOpen = isOpenToken(tokens, i);
             if (!isOpen) {
+                i++;
                 continue;
             }
 
@@ -152,13 +155,14 @@ const changelog: MarkdownItPluginCb<Options> = function (md, {extractChangelogs,
                     env.changelogs.push(changelogLocal);
                 } catch (err) {
                     log.error(`Changelog error: ${(err as Error).message} in ${bold(path)}`);
+                    i++;
                     continue;
                 }
             }
 
             tokens.splice(openAt, closeAt + 1 - openAt);
             len = tokens.length;
-            i = openAt - 1;
+            i = openAt;
         }
     };
 
