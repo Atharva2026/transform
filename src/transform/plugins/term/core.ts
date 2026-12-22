@@ -310,7 +310,7 @@ export function createTermPlugin(termDefinitions: typeof DefineTerms) {
 
             const regTerms = termKeys
                 .map((el) => el.slice(1))
-                .map(escapeRE)
+                .map((el) => escapeRE(el))
                 .join('|');
             const regText = '\\[([^\\[]+)\\](\\(\\*(' + regTerms + ')\\))';
             const reg = new RegExp(regText, 'g');
